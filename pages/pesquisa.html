@@ -20,7 +20,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- JavaScript -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="../js/pesquisa.js"></script>
+
     <!-- CSS -->
     <link rel="stylesheet" href="../css/pesquisa.css">
 
@@ -75,7 +75,7 @@
                 <li><a class="nav-link text-white" href="#">Rocket League</a></li>
                 <li><a class="nav-link text-white" href="#">Valorant</a></li>
                 <li><a class="nav-link text-white" href="#">League of Legends</a></li>
-                <li><a class="nav-link text-white" href="#">Rainbowsix Siege</a></li>
+                <li><a class="nav-link text-white" href="#">Rainbow Six Siege</a></li>
                 <li><a class="nav-link text-white" href="#">Warzone</a></li>
             </ul>
         </div>
@@ -92,7 +92,7 @@
             <li><a href="#">Rocket League</a></li>
             <li><a href="#">Valorant</a></li>
             <li><a href="#">League of Legends</a></li>
-            <li><a href="#">Rainbowsix Siege</a></li>
+            <li><a href="#">Rainbow Six Siege</a></li>
             <li><a href="#">Warzone</a></li>
         </ul>
 
@@ -106,8 +106,9 @@
     <section class="sub-menu">
         <ul class="lista-menu">
             <li><a href="../index.html">Home</a></li>
-            <li><a href="pesquisa.html">Pesquisa</a></li>
+            <li><a href="pesquisa.html" class="ativo" aria-current="page">Pesquisa</a></li>
             <li><a href="projeto.html">Projeto</a></li>
+            <li><a href="tracker.html">Comunidade</a></li>
         </ul>
     </section>
 
@@ -139,7 +140,7 @@
         
 <section class="objetivo">
     <div class="container-fluid">
-        <div class="row align-items-center g-0">
+        <div class="row align-items-center g-4 g-lg-5">
 
             <div class="texto-objetivo col-12 col-lg-6">
                 <h2><span>Objetivo</span> da Pesquisa</h2>
@@ -163,6 +164,8 @@
                 <img
                     src="../assets/images/1.jpg"
                     alt="Jogador utilizando um computador para jogar"
+                    class="img-fluid"
+                    loading="lazy"
                 >
             </div>
 
@@ -185,15 +188,15 @@
             </div>
 
 
-            <div class="tabela-container">
+            <div class="tabela-container table-responsive">
 
-                <table>
+                <table class="table table-hover align-middle">
 
                     <thead>
                         <tr>
-                            <th>Plataforma</th>
-                            <th>Faixa etária</th>
-                            <th>Porcentagem %</th>
+                            <th scope="col">Plataforma</th>
+                            <th scope="col">Faixa etária</th>
+                            <th scope="col">Porcentagem %</th>
                         </tr>
                     </thead>
 
@@ -232,6 +235,8 @@
 
             </div>
 
+
+
         </section>
 
 
@@ -240,19 +245,40 @@
         <!-- CONCLUSÃO -->
         <section class="conclusao">
 
-            <h2><span>Conclusão</span> da Pesquisa</h2>
+            <div class="conclusao-content">
+                <h2 class="conclusao-titulo"><span>Conclusão</span> da Pesquisa</h2>
 
-            <p>
-                A pesquisa permitiu compreender melhor o perfil dos jogadores no cenário mundial, 
-                considerando as principais plataformas utilizadas e as diferentes faixas etárias. 
-                Os dados mostram que o público gamer é diversificado e está presente em diferentes plataformas, com destaque para o mobile, utilizado por 55% dos jogadores pesquisados.
-            </p>
+                <p class="conclusao-texto">
+                    A pesquisa permitiu compreender melhor o perfil dos jogadores no cenário mundial, 
+                    considerando as principais plataformas utilizadas e as diferentes faixas etárias. 
+                    Os dados mostram que o público gamer é diversificado e está presente em diferentes plataformas, 
+                    o que contribui para orientar o desenvolvimento do Happy Game na criação de recursos úteis para acompanhar o desempenho dos jogadores.
+                </p>
 
-            <p>
-                Com essas informações, foi possível identificar características importantes do público e utilizá-las como base para 
-                o desenvolvimento do Happy Game, que tem como proposta reunir estatísticas e informações de desempenho dos jogadores 
-                em um único ambiente.
-            </p>
+                <p class="conclusao-texto">
+                    Com base nessas informações, foi possível identificar características importantes do público e utilizá-las como base para 
+                    o desenvolvimento do Happy Game, com o objetivo de reunir estatísticas e informações relevantes em um único ambiente.
+                </p>
+
+                <div class="analise-secao">
+                    <h3 class="analise-titulo">Análise dos percentuais</h3>
+                    <div class="analise-resultados">
+                        <div class="analise-item">
+                            <div class="analise-numero" id="analise-total"></div>
+                            <div class="analise-label">Total</div>
+                        </div>
+                        <div class="analise-item">
+                            <div class="analise-numero" id="analise-media"></div>
+                            <div class="analise-label">Média</div>
+                        </div>
+                        <div class="analise-item">
+                            <div class="analise-numero" id="analise-maior"></div>
+                            <div class="analise-label">Maior percentual</div>
+                        </div>
+                    </div>
+                    <p id="analise-categoria" class="analise-categoria"></p>
+                </div>
+            </div>
 
         </section>
 
@@ -260,26 +286,45 @@
 
 
     <!-- RODAPÉ -->
-    <footer>
-
-        <h3>Todos os direitos reservados</h3>
-
-        <div class="fontes">
-                Fonte:
-                <a href="https://icon-era.com/statistics/video-game-statistics/" target="_blank">IconEra</a>,
-                
-                <a href=" https://www.theesa.com/resources/the-global-power-of-play-report/" target="_blank">Theesa</a>
-            
+    <footer class="rodape-site">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-12 col-lg-4">
+                    <h4>HappyGame</h4>
+                    <p>
+                        Plataforma protótipo para acompanhar perfis, jogos e estatísticas.
+                        Projeto acadêmico desenvolvido com foco em organização, consistência e responsividade.
+                    </p>
+                    <p class="mb-0">&copy; 2026 HappyGame. Todos os direitos reservados.</p>
+                </div>
+                <div class="col-6 col-lg-4">
+                    <h5>Suporte</h5>
+                    <ul class="lista-rodape">
+                        <li><a href="projeto.html"><i class="fa-solid fa-circle-question"></i> Central de ajuda</a></li>
+                        <li><a href="pesquisa.html"><i class="fa-solid fa-envelope"></i> Contato</a></li>
+                        <li><a href="projeto.html"><i class="fa-solid fa-headset"></i> Suporte</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-4">
+                    <h5>Redes sociais</h5>
+                    <ul class="lista-rodape">
+                        <li><a href="#"><i class="fa-brands fa-instagram"></i> Instagram </a></li>
+                        <li><a href="#"><i class="fa-brands fa-x-twitter"></i> X </a></li>
+                        <li><a href="#"><i class="fa-brands fa-youtube"></i> YouTube </a></li>
+                        <li><a href="#"><i class="fa-brands fa-discord"></i> Discord a></li>
+                    </ul>
+                    <div class="fontes mt-3">
+                        Fontes:
+                        <a href="https://icon-era.com/statistics/video-game-statistics/" target="_blank" rel="noopener">IconEra</a>
+                        e
+                        <a href="https://www.theesa.com/resources/the-global-power-of-play-report/" target="_blank" rel="noopener">Theesa</a>
+                    </div>
+                </div>
+            </div>
+            <div class="rodape-inferior">
+                <p>Desenvolvido por: Felipe Ercego, Rafael Silva e Thales Ribeiro</p>
+            </div>
         </div>
-
-        <p>
-            Desenvolvido em por: Felipe Ercego,
-            Rafael Silva e Thales Ribeiro
-        </p>
-        <p>
-            Projeto Happy Game - 2026
-    </p>
-
     </footer>
 <!-- JavaScript -->
     <script src="../js/pesquisa.js"></script>

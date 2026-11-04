@@ -45,7 +45,7 @@
                 <span class="navbar-toggler-icon"></span>
             </button>
 
-            <a href="index.html" class="navbar-brand  logo">
+            <a href="../index.html" class="navbar-brand  logo">
                 Tracker
             </a>
 
@@ -77,7 +77,7 @@
                 <li><a class="nav-link text-white" href="#">Rocket League</a></li>
                 <li><a class="nav-link text-white" href="#">Valorant</a></li>
                 <li><a class="nav-link text-white" href="#">League of Legends</a></li>
-                <li><a class="nav-link text-white" href="#">Rainbowsix Siege</a></li>
+                <li><a class="nav-link text-white" href="#">Rainbow Six Siege</a></li>
                 <li><a class="nav-link text-white" href="#">Warzone</a></li>
             </ul>
         </div>
@@ -94,7 +94,7 @@
             <li><a href="#">Rocket League</a></li>
             <li><a href="#">Valorant</a></li>
             <li><a href="#">League of Legends</a></li>
-            <li><a href="#">Rainbowsix Siege</a></li>
+            <li><a href="#">Rainbow Six Siege</a></li>
             <li><a href="#">Warzone</a></li>
         </ul>
 
@@ -116,7 +116,10 @@
                 <a href="pesquisa.html">Pesquisa</a>
             </li>
             <li>
-                <a href="projeto.html">Projeto</a>
+                <a href="projeto.html" class="ativo" aria-current="page">Projeto</a>
+            </li>
+            <li>
+                <a href="tracker.html">Comunidade</a>
             </li>
 
         </ul>
@@ -143,30 +146,25 @@
                     voltada para jogadores que desejam acompanhar
                     suas informações e evolução dentro dos games.
                 </p>
-
             </div>
-            
-            </div>
-
         </section>
 
 
         <!-- PROPOSTA -->
         <section class="proposta">
-    <div class="container-fluid">
-        <div class="row align-items-center g-0">
+            <div class="container-fluid">
+                <div class="row align-items-center g-4 g-lg-5">
 
-            
-            <div class="imagem-proposta col-12 col-lg-6 order-1">
-                <img
-                    src="../assets/images/pexels-rdne-7915216.jpg"
-                    alt="Vários computadores utilizados para jogos"
-                    class="img-fluid"
-                >
-            </div>
+                    <div class="imagem-proposta col-12 col-lg-6 order-1">
+                        <img
+                            src="../assets/images/pexels-rdne-7915216.jpg"
+                            alt="Vários computadores utilizados para jogos"
+                            class="img-fluid"
+                            loading="lazy"
+                        >
+                    </div>
 
-            
-            <div class="texto-proposta col-12 col-lg-6 order-2">
+                    <div class="texto-proposta col-12 col-lg-6 order-2">
                 <h2>A <span>Proposta</span></h2>
 
                 <p>
@@ -201,188 +199,73 @@
 
     <section class="funcionalidades">
 
-    <div class="container-fluid">
+        <div class="container-fluid">
 
-        <div class="titulo-secao text-center">
-            <p class="categoria">
-                <span>PROPOSTA DA APLICAÇÃO</span>
-            </p>
+            <div class="titulo-secao text-center">
+                <p class="categoria">
+                    <span>PROPOSTA DA APLICAÇÃO</span>
+                </p>
 
-            <h2>Funcionalidades</h2>
+                <h2>Funcionalidades</h2>
 
-            <p>
-                Recursos planejados para atender às necessidades
-                identificadas durante a pesquisa.
-            </p>
+                <p>
+                    Recursos planejados para atender às necessidades
+                    identificadas durante a pesquisa.
+                </p>
+            </div>
+
+            <div id="carouselFuncionalidades" class="carousel-funcionalidades" role="region" aria-roledescription="carrossel" aria-label="Funcionalidades da plataforma">
+                <div class="carousel-trilha" id="trilhaFuncionalidades" tabindex="0" aria-label="Cards de funcionalidades. Use as setas para navegar.">
+
+                    <article class="card-funcionalidade">
+                        <i class="fa-solid fa-chart-simple" aria-hidden="true"></i>
+                        <h3>Estatísticas</h3>
+                        <p>A funcionalidade de estatísticas é um recurso essencial para os jogadores que desejam acompanhar seu desempenho e evolução ao longo do tempo. Com essa funcionalidade, os usuários poderão visualizar dados detalhados sobre suas partidas, como número de vitórias, derrotas, tempo de jogo, pontuação média, entre outros.</p>
+                    </article>
+
+                    <article class="card-funcionalidade">
+                        <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+                        <h3>Histórico</h3>
+                        <p>A funcionalidade de histórico é um recurso que permite aos jogadores acessarem informações detalhadas sobre suas partidas anteriores. Com essa funcionalidade, os usuários poderão visualizar dados como data e hora das partidas, resultados, estatísticas individuais e coletivas, além de poderem analisar seu desempenho ao longo do tempo.</p>
+                    </article>
+
+                    <article class="card-funcionalidade">
+                        <i class="fa-solid fa-user" aria-hidden="true"></i>
+                        <h3>Perfil do Jogador</h3>
+                        <p>O perfil do jogador é uma funcionalidade que permite aos usuários visualizar e gerenciar suas informações pessoais, estatísticas de desempenho e histórico de partidas.</p>
+                    </article>
+
+                    <article class="card-funcionalidade">
+                        <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+                        <h3>Evolução</h3>
+                        <p>A funcionalidade de evolução é um recurso que permite aos jogadores acompanharem seu progresso ao longo do tempo, fornecendo informações detalhadas sobre seu desempenho em diferentes aspectos do jogo.</p>
+                    </article>
+
+                    <article class="card-funcionalidade">
+                        <i class="fa-solid fa-video" aria-hidden="true"></i>
+                        <h3>Highlights</h3>
+                        <p>A funcionalidade de highlights é um recurso que permite aos jogadores capturar e compartilhar os melhores momentos de suas partidas. Com essa funcionalidade, os usuários poderão selecionar trechos específicos de suas partidas, como jogadas impressionantes, vitórias épicas ou momentos engraçados, e transformá-los em vídeos curtos para serem compartilhados com amigos ou nas redes sociais.</p>
+                    </article>
+
+                    <article class="card-funcionalidade">
+                        <i class="fa-solid fa-gamepad" aria-hidden="true"></i>
+                        <h3>Vários Games</h3>
+                        <p>Proposta de suporte para diferentes jogos presentes no cenário gamer.</p>
+                    </article>
+
+                </div>
+
+                <div class="carousel-controles">
+                    <button class="carousel-controle" type="button" data-carousel="prev" aria-label="Card anterior">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    </button>
+                    <button class="carousel-controle" type="button" data-carousel="next" aria-label="Próximo card">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </div>
         </div>
-
-        <div class="row g-5 cards-funcionalidades">
-
-            <div class="col-12 col-md-6 col-xl-4">
-                <article class="card-funcionalidade h-100">
-                    <i class="fa-solid fa-chart-simple"></i>
-                    <h3>Estatísticas</h3>
-                    <button class="btn btn-danger btn-saiba-mais"
-                        type="button"
-                        data-bs-toggle="collapse"
-                        data-bs-target="#collapseEstatisticas"
-                        aria-expanded="false"
-                        aria-controls="collapseEstatisticas">
-                        Saiba Mais 
-                    </button>
-                    <div class="collapse" id="collapseEstatisticas">
-                        <div class="texto-saiba-mais">
-                            <p>
-                                A funcionalidade de estatísticas é um recurso
-                                essencial para os jogadores que desejam
-                                acompanhar seu desempenho e evolução ao longo
-                                do tempo. Com essa funcionalidade, os usuários
-                                poderão visualizar dados detalhados sobre suas
-                                partidas, como número de vitórias, derrotas,
-                                tempo de jogo, pontuação média, entre outros.
-                            </p>
-                            <p>
-                        
-                    
-                        
-                        </div> 
-                </article>
-            </div>
-
-            <div class="col-12 col-md-6 col-xl-4">
-                <article class="card-funcionalidade h-100">
-                    <i class="fa-solid fa-clock-rotate-left"></i>
-                    <h3>Histórico</h3>
-                    <button class="btn btn-danger btn-saiba-mais"
-                        type="button"
-                        data-bs-toggle="collapse"
-                        data-bs-target="#collapseHistorico"
-                        aria-expanded="false"
-                        aria-controls="collapseHistorico">
-                        Saiba Mais
-                    </button>
-                    <div class="collapse" id="collapseHistorico">
-                        <div class="texto-saiba-mais">
-                            <p>
-                                A funcionalidade de histórico é um recurso
-                                que permite aos jogadores acessarem informações
-                                detalhadas sobre suas partidas anteriores. Com
-                                essa funcionalidade, os usuários poderão
-                                visualizar dados como data e hora das partidas,
-                                resultados, estatísticas individuais e coletivas,
-                                além de poderem analisar seu desempenho ao longo
-                                do tempo.
-                            </p>
-                        </div>
-                
-                </article>
-            </div>
-
-            <div class="col-12 col-md-6 col-xl-4">
-                <article class="card-funcionalidade h-100">
-                    <i class="fa-solid fa-user"></i>
-                    <h3>Perfil do Jogador</h3>
-                    <button 
-                        class="btn btn-danger btn-saiba-mais"
-                        type="button"
-                        data-bs-toggle="collapse"
-                        data-bs-target="#collapsePerfil"
-                        aria-expanded="false"
-                        aria-controls="collapsePerfil">
-                        Saiba Mais
-                    </button>
-                    <div class="collapse" id="collapsePerfil">
-                        <div class="texto-saiba-mais">
-                            <p>
-                                O perfil do jogador é uma funcionalidade que permite
-                                aos usuários visualizar e gerenciar suas informações
-                                pessoais, estatísticas de desempenho e histórico de
-                                partidas.
-                            </p>
-                        </div>
-                    </div>
-                </article>
-            </div>
-
-            <div class="col-12 col-md-6 col-xl-4">
-                <article class="card-funcionalidade h-100">
-                    <i class="fa-solid fa-chart-line"></i>
-                    <h3>Evolução</h3>
-                    <button class="btn btn-danger btn-saiba-mais"
-                        type="button"
-                        data-bs-toggle="collapse"
-                        data-bs-target="#collapseEvolucao"
-                        aria-expanded="false"
-                        aria-controls="collapseEvolucao">
-                        Saiba Mais
-                    </button>
-                    <div class="collapse" id="collapseEvolucao">
-                        <div class="texto-saiba-mais">
-                            <p>
-                                A funcionalidade de evolução é um recurso que permite
-                                aos jogadores acompanharem seu progresso ao longo do
-                                tempo, fornecendo informações detalhadas sobre seu
-                                desempenho em diferentes aspectos do jogo.
-                            </p>
-                        </div>
-                
-                </article>
-            </div>
-
-            <div class="col-12 col-md-6 col-xl-4">
-                <article class="card-funcionalidade h-100">
-                    <i class="fa-solid fa-video"></i>
-                    <h3>Highlights</h3>
-                    <button class="btn btn-danger btn-saiba-mais"
-                        type="button"
-                        data-bs-toggle="collapse"
-                        data-bs-target="#collapseHighlights"
-                        aria-expanded="false"
-                        aria-controls="collapseHighlights">
-                        Saiba Mais  
-                    </button>
-                    <div class="collapse" id="collapseHighlights">
-                        <div class="texto-saiba-mais">
-                            <p>
-                                A funcionalidade de highlights é um recurso que permite
-                                aos jogadores capturar e compartilhar os melhores momentos
-                                de suas partidas. Com essa funcionalidade, os usuários
-                                poderão selecionar trechos específicos de suas partidas,
-                                como jogadas impressionantes, vitórias épicas ou momentos
-                                engraçados, e transformá-los em vídeos curtos para serem
-                                compartilhados com amigos ou nas redes sociais.
-                            </p>
-                        </div>
-                
-                </article>
-            </div>
-
-            <div class="col-12 col-md-6 col-xl-4">
-                <article class="card-funcionalidade h-100">
-                    <i class="fa-solid fa-gamepad"></i>
-                    <h3>Vários Games</h3>
-                    <button class="btn btn-danger btn-saiba-mais"
-                        type="button"
-                        data-bs-toggle="collapse"
-                        data-bs-target="#collapseVariosGames"
-                        aria-expanded="false"
-                        aria-controls="collapseVariosGames">
-                        Saiba Mais
-                    </button>
-                    <div class="collapse" id="collapseVariosGames">
-                        <div class="texto-saiba-mais">
-                            <p>
-                                Proposta de suporte para diferentes jogos
-                                presentes no cenário gamer.
-                            </p>
-                        </div>
-                    </div>
-                </article>
-            </div>
-
-        </div>
-    </div>
-</section>
+    </section>
 
 
 
@@ -392,23 +275,43 @@
 
 
     <!-- RODAPÉ -->
-
-    <footer>
-
-        <h3>Todos os direitos reservados</h3>
-
-        <p>
-            Desenvolvido por: Felipe Ercego, 
-            Rafael Silva e Thales Ribeiro
-        </p>
-
-        <p>
-            Projeto Happy Game - 2026
-        </p>
-
+    <footer class="rodape-site">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-12 col-lg-4">
+                    <h4>HappyGame</h4>
+                    <p>
+                        Plataforma protótipo para acompanhar perfis, jogos e estatísticas.
+                        Projeto acadêmico desenvolvido com foco em organização, consistência e responsividade.
+                    </p>
+                    <p class="mb-0">&copy; 2026 HappyGame. Todos os direitos reservados.</p>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <h5>Suporte</h5>
+                    <ul class="lista-rodape">
+                        <li><a href="projeto.html"><i class="fa-solid fa-circle-question"></i> Central de ajuda</a></li>
+                        <li><a href="pesquisa.html"><i class="fa-solid fa-envelope"></i> Contato</a></li>
+                        <li><a href="projeto.html"><i class="fa-solid fa-headset"></i> Suporte</a></li>
+                    </ul>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <h5>Redes sociais</h5>
+                    <ul class="lista-rodape">
+                        <li><a href="#"><i class="fa-brands fa-instagram"></i> Instagram </a></li>
+                        <li><a href="#"><i class="fa-brands fa-x-twitter"></i> X </a></li>
+                        <li><a href="#"><i class="fa-brands fa-youtube"></i> YouTube </a></li>
+                        <li><a href="#"><i class="fa-brands fa-discord"></i> Discord </a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="rodape-inferior">
+                <p>Desenvolvido por: Felipe Ercego, Rafael Silva e Thales Ribeiro</p>
+            </div>
+        </div>
     </footer>
-<!-- Java -->
-<script src="../js/projeto.js"></script>
+
+    <script src="../js/projeto.js" defer></script>
+
 </body>
 
 </html>

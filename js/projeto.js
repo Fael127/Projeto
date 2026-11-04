@@ -1,33 +1,83 @@
+(function () {
+    "use strict";
 
+    var track = document.getElementById("trilhaFuncionalidades");
 
-    // MENU RESPONSIVO
-    
-        const menu = nav.querySelector(".lista-nav");
+    if (!track) {
+        return;
+    }
 
-        if (!menu) return;
+    var prevButton = document.querySelector('[data-carousel="prev"]');
+    var nextButton = document.querySelector('[data-carousel="next"]');
 
-        const toggle = document.createElement("button");
+    if (!prevButton || !nextButton) {
+        return;
+    }
 
-        toggle.type = "button";
-        toggle.className = "btn btn-outline-light hg-mobile-toggle";
-        toggle.setAttribute("aria-expanded", "false");
-        toggle.setAttribute("aria-controls", `hg-menu-${index}`);
+    function getGap() {
+        var styles = window.getComputedStyle(track);
+        return parseFloat(styles.columnGap || styles.gap) || 0;
+    }
 
-        toggle.innerHTML = `
-            <span aria-hidden="true">☰</span>
-            <span class="visually-hidden">Abrir menu</span>
-        `;
+    function getStep() {
+        var card = track.querySelector(".card-funcionalidade");
 
-        menu.id = `hg-menu-${index}`;
+        if (!card) {
+            return track.clientWidth;
+        }
 
-        nav.insertBefore(toggle, menu);
+        return card.getBoundingClientRect().width + getGap();
+    }
 
-        toggle.addEventListener("click", () => {
-            const aberto = menu.classList.toggle("hg-menu-open");
+    function getMaxScroll() {
+        return track.scrollWidth - track.clientWidth;
+    }
 
-            toggle.setAttribute("aria-expanded", String(aberto));
+    function updateButtons() {
+        var max = getMaxScroll();
 
-            toggle.querySelector(".visually-hidden").textContent =
-                aberto ? "Fechar menu" : "Abrir menu";
+        prevButton.disabled = track.scrollLeft <= 1;
+        nextButton.disabled = track.scrollLeft >= max - 1;
+    }
+
+    function move(direction) {
+        var max = getMaxScroll();
+        var target = track.scrollLeft + direction * getStep();
+
+        track.scrollTo({
+            left: Math.min(Math.max(target, 0), max),
+            behavior: "smooth"
         });
+    }
 
+    prevButton.addEventListener("click", function () {
+        move(-1);
+    });
+
+    nextButton.addEventListener("click", function () {
+        move(1);
+    });
+
+    track.addEventListener("scroll", updateButtons, { passive: true });
+
+    window.addEventListener("resize", function () {
+        window.clearTimeout(track.resizeTimer);
+        track.resizeTimer = window.setTimeout(updateButtons, 120);
+    });
+
+    window.addEventListener("load", updateButtons);
+
+    track.addEventListener("keydown", function (event) {
+        if (event.key === "ArrowRight") {
+            event.preventDefault();
+            move(1);
+        }
+
+        if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            move(-1);
+        }
+    });
+
+    updateButtons();
+})();

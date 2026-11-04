@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+
+    <!-- Bootstrap 5.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/tracker.css">
+
+    <title>Happy Game - Comunidade</title>
+</head>
+
+<body>
+
+    <!-- MENU SUPERIOR -->
+    <header>
+
+        <!-- Menu para celular -->
+        <nav class="navbar navbar-dark d-lg-none">
+            <div class="container-fluid">
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#menuJogos">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <a href="../index.html" class="navbar-brand logo">
+                    Tracker
+                </a>
+
+                <a href="login.html" class="btn-login">
+                    Login
+                </a>
+
+            </div>
+        </nav>
+
+        <!-- Menu lateral de jogos -->
+        <div class="offcanvas offcanvas-start bg-dark text-white" tabindex="-1" id="menuJogos">
+
+            <div class="offcanvas-header">
+                <h5 class="offcanvas-title text-danger fs-3">Jogos</h5>
+
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+            </div>
+
+            <div class="offcanvas-body">
+                <ul class="navbar-nav">
+                    <li><a class="nav-link text-white" href="#jogos">Counter-Strike 2</a></li>
+                    <li><a class="nav-link text-white" href="#jogos">Fortnite</a></li>
+                    <li><a class="nav-link text-white" href="#jogos">Rocket League</a></li>
+                    <li><a class="nav-link text-white" href="#jogos">Valorant</a></li>
+                    <li><a class="nav-link text-white" href="#jogos">League of Legends</a></li>
+                    <li><a class="nav-link text-white" href="#jogos">Rainbow Six Siege</a></li>
+                    <li><a class="nav-link text-white" href="#jogos">Warzone</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Menu para computador -->
+        <nav class="desktop-menu d-none d-lg-flex">
+
+            <h1><a href="../index.html" class="logo">Tracker</a></h1>
+
+            <ul class="lista-nav">
+                <li><a href="#jogos">Counter-Strike 2</a></li>
+                <li><a href="#jogos">Fortnite</a></li>
+                <li><a href="#jogos">Rocket League</a></li>
+                <li><a href="#jogos">Valorant</a></li>
+                <li><a href="#jogos">League of Legends</a></li>
+                <li><a href="#jogos">Rainbow Six Siege</a></li>
+                <li><a href="#jogos">Warzone</a></li>
+            </ul>
+
+            <a href="login.html" class="btn-login">Login</a>
+
+        </nav>
+
+    </header>
+
+    <!-- SUBMENU -->
+    <section class="sub-menu">
+        <ul class="lista-menu">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="pesquisa.html">Pesquisa</a></li>
+            <li><a href="projeto.html">Projeto</a></li>
+            <li><a href="tracker.html" class="ativo" aria-current="page">Comunidade</a></li>
+        </ul>
+    </section>
+
+    <main>
+
+        <!-- Introdução -->
+        <section class="tracker-hero">
+            <div class="container">
+                <p class="categoria">TRACKER GAMES</p>
+
+                <h1>
+                    PERFIS, JOGOS E<br>
+                    <span>ESTATÍSTICAS</span> EM UM SÓ LUGAR
+                </h1>
+
+                <p class="descricao">
+                    Consulte jogadores, acompanhe horas jogadas, compare pontuações
+                    e veja as configurações usadas em cada jogo. Uma prévia de como
+                    a plataforma do Happy Game pode organizar essas informações.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#jogadores" class="btn-tracker">Ver jogadores</a>
+                    <a href="#configuracoes" class="btn-tracker-outline">Configurações</a>
+                </div>
+
+                <p class="aviso-dados">Dados fictícios para fins de demonstração.</p>
+            </div>
+        </section>
+
+        <!-- FILTROS -->
+        <section class="filtros">
+            <div class="container">
+                <form class="filtros-card row g-3 align-items-end" aria-label="Filtros de jogadores, jogos e partidas">
+                    <div class="col-12 col-lg-4">
+                        <label for="buscaJogador" class="form-label">Buscar jogador</label>
+                        <input type="search" id="buscaJogador" class="form-control" placeholder="Nome ou equipe">
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-lg-2">
+                        <label for="filtroJogo" class="form-label">Jogo</label>
+                        <select id="filtroJogo" class="form-select">
+                            <option>Todos</option>
+                            <option>Counter-Strike 2</option>
+                            <option>Valorant</option>
+                            <option>Fortnite</option>
+                            <option>Rocket League</option>
+                        </select>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-lg-2">
+                        <label for="filtroRank" class="form-label">Rank</label>
+                        <select id="filtroRank" class="form-select">
+                            <option>Todos</option>
+                            <option>Premier 25.000+</option>
+                            <option>Radiant</option>
+                            <option>Global Elite</option>
+                        </select>
+                    </div>
+
+                    <div class="col-12 col-lg-4">
+                        <div class="d-flex gap-2">
+                            <button type="button" class="btn-filtro">Filtrar</button>
+                            <button type="button" class="btn-filtro-limpar">Limpar</button>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <p id="resultadoFiltros" class="filtros-resultado" role="status" aria-live="polite"></p>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- JOGOS -->
+        <section class="secao" id="jogos">
+            <div class="container">
+                <div class="secao-cabecalho">
+                    <p class="categoria">CATÁLOGO</p>
+                    <h2>Jogos em destaque</h2>
+
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-12 col-md-6 col-xl-4">
+                        <article class="game-card h-100" data-jogo="Counter-Strike 2">
+                            <div class="game-top">
+                                <span class="game-icon"><i class="fa-solid fa-crosshairs"></i></span>
+                                <span class="game-genero">FPS tático</span>
+                            </div>
+                            <h3>Counter-Strike 2</h3>
+                            <p>Disputas 5v5 com foco em estratégia, economia e precisão.</p>
+                            <ul class="game-stats">
+                                <li><span>Jogadores</span><strong>1,8 mi</strong></li>
+                                <li><span>Partidas</span><strong>24,6 mi</strong></li>
+                                <li><span>Temporada</span><strong>Atlas</strong></li>
+                            </ul>
+                            <a href="#jogadores" class="card-link">Ver estatísticas <i class="fa-solid fa-arrow-right"></i></a>
+                        </article>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-xl-4">
+                        <article class="game-card h-100" data-jogo="Valorant">
+                            <div class="game-top">
+                                <span class="game-icon"><i class="fa-solid fa-bullseye"></i></span>
+                                <span class="game-genero">FPS tático</span>
+                            </div>
+                            <h3>Valorant</h3>
+                            <p>Times de cinco jogadores, agentes com habilidades e partidas competitivas.</p>
+                            <ul class="game-stats">
+                                <li><span>Jogadores</span><strong>1,4 mi</strong></li>
+                                <li><span>Partidas</span><strong>19,2 mi</strong></li>
+                                <li><span>Temporada</span><strong>Ep. 9</strong></li>
+                            </ul>
+                            <a href="#jogadores" class="card-link">Ver estatísticas <i class="fa-solid fa-arrow-right"></i></a>
+                        </article>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-xl-4">
+                        <article class="game-card h-100" data-jogo="Fortnite">
+                            <div class="game-top">
+                                <span class="game-icon"><i class="fa-solid fa-parachute-box"></i></span>
+                                <span class="game-genero">Battle Royale</span>
+                            </div>
+                            <h3>Fortnite</h3>
+                            <p>Partidas com até 100 jogadores, construção e diferentes modos de jogo.</p>
+                            <ul class="game-stats">
+                                <li><span>Jogadores</span><strong>2,1 mi</strong></li>
+                                <li><span>Partidas</span><strong>31,8 mi</strong></li>
+                                <li><span>Temporada</span><strong>Cap. 6</strong></li>
+                            </ul>
+                            <a href="#jogadores" class="card-link">Ver estatísticas <i class="fa-solid fa-arrow-right"></i></a>
+                        </article>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-xl-4">
+                        <article class="game-card h-100" data-jogo="Rocket League">
+                            <div class="game-top">
+                                <span class="game-icon"><i class="fa-solid fa-car-side"></i></span>
+                                <span class="game-genero">Esporte</span>
+                            </div>
+                            <h3>Rocket League</h3>
+                            <p>Futebol com carros, partidas rápidas e muita disputa por ranking.</p>
+                            <ul class="game-stats">
+                                <li><span>Jogadores</span><strong>780 mil</strong></li>
+                                <li><span>Partidas</span><strong>9,4 mi</strong></li>
+                                <li><span>Temporada</span><strong>18</strong></li>
+                            </ul>
+                            <a href="#jogadores" class="card-link">Ver estatísticas <i class="fa-solid fa-arrow-right"></i></a>
+                        </article>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-xl-4">
+                        <article class="game-card h-100" data-jogo="League of Legends">
+                            <div class="game-top">
+                                <span class="game-icon"><i class="fa-solid fa-hat-wizard"></i></span>
+                                <span class="game-genero">MOBA</span>
+                            </div>
+                            <h3>League of Legends</h3>
+                            <p>Estratégia em equipe, escolha de campeões e partidas 5v5.</p>
+                            <ul class="game-stats">
+                                <li><span>Jogadores</span><strong>1,9 mi</strong></li>
+                                <li><span>Partidas</span><strong>27,1 mi</strong></li>
+                                <li><span>Versão</span><strong>25.10</strong></li>
+                            </ul>
+                            <a href="#jogadores" class="card-link">Ver estatísticas <i class="fa-solid fa-arrow-right"></i></a>
+                        </article>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-xl-4">
+                        <article class="game-card h-100" data-jogo="Rainbow Six Siege">
+                            <div class="game-top">
+                                <span class="game-icon"><i class="fa-solid fa-shield-halved"></i></span>
+                                <span class="game-genero">FPS tático</span>
+                            </div>
+                            <h3>Rainbow Six Siege</h3>
+                            <p>Defesa e ataque de objetivos com operadores e mapas fechados.</p>
+                            <ul class="game-stats">
+                                <li><span>Jogadores</span><strong>620 mil</strong></li>
+                                <li><span>Partidas</span><strong>7,8 mi</strong></li>
+                                <li><span>Temporada</span><strong>Y10S2</strong></li>
+                            </ul>
+                            <a href="#jogadores" class="card-link">Ver estatísticas <i class="fa-solid fa-arrow-right"></i></a>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- JOGADOR EM DESTAQUE -->
+        <section class="secao secao-alt" id="jogadores">
+            <div class="container">
+                <div class="secao-cabecalho">
+                    <p class="categoria">PERFIL DO JOGADOR</p>
+                    <h2>Jogador em destaque</h2>
+                </div>
+
+                <div class="row g-4" id="destaque-jogador">
+                    <div class="col-12 col-lg-4">
+                        <article class="perfil-card h-100" data-nome="Nina NinaStrike Alves" data-equipe="Vortex Esports"
+                            data-jogo="Counter-Strike 2" data-rank="Global Elite">
+                            <div class="perfil-top">
+                                <div class="avatar" aria-hidden="true">KN</div>
+
+                                <div>
+                                    <span class="status"><span class="dot"></span> Online</span>
+                                    <h3>k1Ng</h3>
+                                    <p>Happy Esports- Brasil</p>
+                                </div>
+                            </div>
+
+                            <ul class="perfil-tags">
+                                <li>Counter-Strike 2</li>
+                                <li>Entry fragger</li>
+                                <li>Premier 24.500</li>
+                            </ul>
+
+                            <dl class="perfil-dados">
+                                <div>
+                                    <dt>Horas jogadas</dt>
+                                    <dd>2.480 h</dd>
+                                </div>
+                                <div>
+                                    <dt>Rank atual</dt>
+                                    <dd>Global Elite</dd>
+                                </div>
+                                <div>
+                                    <dt>Função</dt>
+                                    <dd>Entry fragger</dd>
+                                </div>
+                                <div>
+                                    <dt>No time desde</dt>
+                                    <dd>2023</dd>
+                                </div>
+                            </dl>
+
+                            <a href="#configuracoes" class="card-link">Ver configurações <i class="fa-solid fa-arrow-right"></i></a>
+                        </article>
+                    </div>
+
+                    <div class="col-12 col-lg-8">
+                        <div class="stats-grid">
+                            <article class="stat-card info-indicador">
+                                <button class="botao-info" type="button" data-indicador="kd" aria-label="Como o K/D é calculado">
+                                    <i class="fa-solid fa-circle-info"></i>
+                                </button>
+                                <i class="fa-solid fa-crosshairs"></i>
+                                <div class="cabecalho-estatistica">
+                                    <span>K/D</span>
+                                </div>
+                                <strong>1,42</strong>
+                                <small>+0,18 no mês</small>
+                            </article>
+
+                            <article class="stat-card info-indicador">
+                                <button class="botao-info" type="button" data-indicador="taxa-vitoria" aria-label="Como a taxa de vitória é calculada">
+                                    <i class="fa-solid fa-circle-info"></i>
+                                </button>
+                                <i class="fa-solid fa-trophy"></i>
+                                <div class="cabecalho-estatistica">
+                                    <span>Taxa de vitória</span>
+                                </div>
+                                <strong>61%</strong>
+                                <small>+4% no mês</small>
+                            </article>
+
+                            <article class="stat-card info-indicador">
+                                <button class="botao-info" type="button" data-indicador="tiros-cabeca" aria-label="Como os tiros na cabeça são calculados">
+                                    <i class="fa-solid fa-circle-info"></i>
+                                </button>
+                                <i class="fa-solid fa-location-crosshairs"></i>
+                                <div class="cabecalho-estatistica">
+                                    <span>Tiros na cabeça</span>
+                                </div>
+                                <strong>54%</strong>
+                                <small>Média de 12 partidas</small>
+                            </article>
+
+                            <article class="stat-card info-indicador">
+                                <button class="botao-info" type="button" data-indicador="pontuacao" aria-label="Como a pontuação é calculada">
+                                    <i class="fa-solid fa-circle-info"></i>
+                                </button>
+                                <i class="fa-solid fa-clock"></i>
+                                <div class="cabecalho-estatistica">
+                                    <span>Horas totais</span>
+                                </div>
+                                <strong>2.480</strong>
+                                <small>Nos últimos 3 anos</small>
+                            </article>
+                        </div>
+
+                        <div class="painel">
+                            <h3>Distribuição de horas</h3>
+
+                            <div class="desempenho-item">
+                                <div class="desempenho-top">
+                                    <span>Counter-Strike 2</span>
+                                    <strong>68%</strong>
+                                </div>
+                                <div class="progress" role="progressbar" aria-label="Counter-Strike 2" aria-valuenow="68"
+                                    aria-valuemin="0" aria-valuemax="100">
+                                    <div class="progress-bar" style="width: 68%"></div>
+                                </div>
+                            </div>
+
+                            <div class="desempenho-item">
+                                <div class="desempenho-top">
+                                    <span>Valorant</span>
+                                    <strong>20%</strong>
+                                </div>
+                                <div class="progress" role="progressbar" aria-label="Valorant" aria-valuenow="20"
+                                    aria-valuemin="0" aria-valuemax="100">
+                                    <div class="progress-bar" style="width: 20%"></div>
+                                </div>
+                            </div>
+
+                            <div class="desempenho-item">
+                                <div class="desempenho-top">
+                                    <span>Rocket League</span>
+                                    <strong>12%</strong>
+                                </div>
+                                <div class="progress" role="progressbar" aria-label="Rocket League" aria-valuenow="12"
+                                    aria-valuemin="0" aria-valuemax="100">
+                                    <div class="progress-bar" style="width: 12%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ESTATÍSTICAS E PARTIDAS -->
+        <section class="secao" id="estatisticas">
+            <div class="container">
+                <div class="secao-cabecalho">
+                    <p class="categoria">DESEMPENHO</p>
+                    <h2>Últimas partidas</h2>
+                </div>
+
+                <div class="painel">
+                    <div class="tabela-scroll">
+                        <table class="tabela-partidas">
+                            <thead>
+                                <tr>
+                                    <th>Jogo</th>
+                                    <th class="d-none d-sm-table-cell">Mapa</th>
+                                    <th>Resultado</th>
+                                    <th>
+                                        <span class="cabecalho-com-info">
+                                            K/D
+                                            <button class="botao-info botao-info-tabela" type="button" data-indicador="kd" aria-label="Como o K/D é calculado">
+                                                <i class="fa-solid fa-circle-info"></i>
+                                            </button>
+                                        </span>
+                                    </th>
+                                    <th class="d-none d-md-table-cell">Pontuação</th>
+                                    <th class="d-none d-lg-table-cell">Data</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr data-jogo="Counter-Strike 2">
+                                    <td>CS2</td>
+                                    <td class="d-none d-sm-table-cell">Mirage</td>
+                                    <td class="resultado vitoria">Vitória</td>
+                                    <td>1,68</td>
+                                    <td class="d-none d-md-table-cell">13 - 9</td>
+                                    <td class="d-none d-lg-table-cell">18/05</td>
+                                </tr>
+                                <tr data-jogo="Counter-Strike 2">
+                                    <td>CS2</td>
+                                    <td class="d-none d-sm-table-cell">Ancient</td>
+                                    <td class="resultado derrota">Derrota</td>
+                                    <td>0,92</td>
+                                    <td class="d-none d-md-table-cell">8 - 13</td>
+                                    <td class="d-none d-lg-table-cell">17/05</td>
+                                </tr>
+                                <tr data-jogo="Valorant">
+                                    <td>Valorant</td>
+                                    <td class="d-none d-sm-table-cell">Ascent</td>
+                                    <td class="resultado vitoria">Vitória</td>
+                                    <td>1,35</td>
+                                    <td class="d-none d-md-table-cell">13 - 7</td>
+                                    <td class="d-none d-lg-table-cell">16/05</td>
+                                </tr>
+                                <tr data-jogo="Rocket League">
+                                    <td>Rocket League</td>
+                                    <td class="d-none d-sm-table-cell">Mannfield</td>
+                                    <td class="resultado vitoria">Vitória</td>
+                                    <td>2,10</td>
+                                    <td class="d-none d-md-table-cell">4 - 2</td>
+                                    <td class="d-none d-lg-table-cell">15/05</td>
+                                </tr>
+                                <tr data-jogo="Counter-Strike 2">
+                                    <td>CS2</td>
+                                    <td class="d-none d-sm-table-cell">Inferno</td>
+                                    <td class="resultado vitoria">Vitória</td>
+                                    <td>1,54</td>
+                                    <td class="d-none d-md-table-cell">13 - 11</td>
+                                    <td class="d-none d-lg-table-cell">14/05</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                
+            </div>
+        </section>
+
+        <!-- CONFIGURAÇÕES -->
+        <section class="secao secao-alt" id="configuracoes">
+            <div class="container">
+                <div class="secao-cabecalho">
+                    <p class="categoria">SETUP DO JOGADOR</p>
+                    <h2>Configurações do jogo</h2>
+
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-12 col-md-6">
+                        <article class="config-card h-100">
+                            <div class="config-head">
+                                <i class="fa-solid fa-computer-mouse"></i>
+                                <h3>Mouse</h3>
+                            </div>
+
+                            <dl class="config-list">
+                                <div><dt>Mouse</dt><dd>Logitech G PRO</dd></div>
+                                <div><dt>DPI</dt><dd>800</dd></div>
+                                <div><dt>Sensibilidade</dt><dd>1,10</dd></div>
+                                <div><dt>Polling rate</dt><dd>4.000 Hz</dd></div>
+                            </dl>
+                        </article>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <article class="config-card h-100">
+                            <div class="config-head">
+                                <i class="fa-solid fa-display"></i>
+                                <h3>Vídeo</h3>
+                            </div>
+
+                            <dl class="config-list">
+                                <div><dt>Resolução</dt><dd>1920x1080</dd></div>
+                                <div><dt>Proporção</dt><dd>16:9</dd></div>
+                                <div><dt>Taxa de atualização</dt><dd>240 Hz</dd></div>
+                                <div><dt>Qualidade</dt><dd>Baixa</dd></div>
+                                <div><dt>VSync</dt><dd>Desligado</dd></div>
+                            </dl>
+                        </article>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <article class="config-card h-100">
+                            <div class="config-head">
+                                <i class="fa-solid fa-headset"></i>
+                                <h3>Periféricos</h3>
+                            </div>
+
+                            <dl class="config-list">
+                                <div><dt>Monitor</dt><dd>BenQ Zowie</dd></div>
+                                <div><dt>Teclado</dt><dd>Wooting 60HE+</dd></div>
+                                <div><dt>Headset</dt><dd>G PRO X 2 LIGHTSPEED</dd></div>
+                                <div><dt>Mousepad</dt><dd>Vortex Zero XL</dd></div>
+                                <div><dt>Cadeira</dt><dd>Cougar Armor Titan Pro</dd></div>
+                            </dl>
+                        </article>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <article class="config-card h-100">
+                            <div class="config-head">
+                                <i class="fa-solid fa-plus"></i>
+                                <h3>Mira</h3>
+                            </div>
+
+                            <div class="crosshair-box" aria-hidden="true">
+                                <span class="crosshair-dot"></span>
+                            </div>
+
+                            <dl class="config-list">
+                                <div><dt>Estilo</dt><dd>Ponto + linhas curtas</dd></div>
+                                <div><dt>Tamanho</dt><dd>2 px</dd></div>
+                                <div><dt>Cor</dt><dd>Vermelho</dd></div>
+                                <div><dt>Código</dt><dd>TRK-880-CS2</dd></div>
+                            </dl>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- OUTROS JOGADORES -->
+        <section class="secao" id="outros-jogadores">
+            <div class="container">
+                <div class="secao-cabecalho">
+                    <p class="categoria">COMUNIDADE</p>
+                    <h2>Outros jogadores</h2>
+
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-12 col-md-6 col-xl-4">
+                        <article class="jogador-card h-100" data-nome="Lucas Lukz Prado" data-equipe="Team Orbit"
+                            data-jogo="Valorant" data-rank="Radiant">
+                            <div class="jogador-top">
+                                <div class="avatar avatar-menor" aria-hidden="true">FL</div>
+                                <div class="jogador-info">
+                                    <h3>Faelx127</h3>
+                                    <p>Valorant-Team Happy</p>
+                                </div>
+                            </div>
+
+                            <ul class="jogador-stats">
+                                <li><span>Horas</span><strong>1.920</strong></li>
+                                <li><span>K/D</span><strong>1,28</strong></li>
+                                <li><span>Winrate</span><strong>57%</strong></li>
+                            </ul>
+
+                            <a href="#jogadores" class="card-link">Ver perfil <i class="fa-solid fa-arrow-right"></i></a>
+                        </article>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-xl-4">
+                        <article class="jogador-card h-100" data-nome="Beatriz BiaFox Nunes" data-equipe="Solstice"
+                            data-jogo="Fortnite">
+                            <div class="jogador-top">
+                                <div class="avatar avatar-menor" aria-hidden="true">TL</div>
+                                <div class="jogador-info">
+                                    <h3>Th4l3sx</h3>
+                                    <p>Fortnite- F/A</p>
+                                </div>
+                            </div>
+
+                            <ul class="jogador-stats">
+                                <li><span>Horas</span><strong>3.240</strong></li>
+                                <li><span>K/D</span><strong>2,10</strong></li>
+                                <li><span>Winrate</span><strong>64%</strong></li>
+                            </ul>
+
+                            <a href="#jogadores" class="card-link">Ver perfil <i class="fa-solid fa-arrow-right"></i></a>
+                        </article>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-xl-4">
+                        <article class="jogador-card h-100" data-nome="Theo TheoRocket Lima" data-equipe="Neon Five"
+                            data-jogo="Rocket League">
+                            <div class="jogador-top">
+                                <div class="avatar avatar-menor" aria-hidden="true">GB</div>
+                                <div class="jogador-info">
+                                    <h3>Gab</h3>
+                                    <p>Rocket League- Furia</p>
+                                </div>
+                            </div>
+
+                            <ul class="jogador-stats">
+                                <li><span>Horas</span><strong>1.460</strong></li>
+                                <li><span>K/D</span><strong>1,12</strong></li>
+                                <li><span>Winrate</span><strong>53%</strong></li>
+                            </ul>
+
+                            <a href="#jogadores" class="card-link">Ver perfil <i class="fa-solid fa-arrow-right"></i></a>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="rodape-site">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-12 col-lg-4">
+                    <h4>HappyGame</h4>
+                    <p>
+                        Plataforma protótipo para acompanhar perfis, jogos e estatísticas.
+                        Projeto acadêmico desenvolvido com foco em organização, consistência
+                        e responsividade.
+                    </p>
+                </div>
+                <div class="col-6 col-lg-4">
+                    <h5>Suporte</h5>
+                    <ul class="lista-rodape">
+                        <li><a href="#"><i class="fa-solid fa-circle-question"></i> Central de ajuda</a></li>
+                        <li><a href="#"><i class="fa-solid fa-envelope"></i> Contato</a></li>
+                        <li><a href="#"><i class="fa-solid fa-headset"></i> Suporte</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-4">
+                    <h5>Redes sociais</h5>
+                    <ul class="lista-rodape">
+                        <li><a href="#"><i class="fa-brands fa-instagram"></i> Instagram</a></li>
+                        <li><a href="#"><i class="fa-brands fa-x-twitter"></i> X </a></li>
+                        <li><a href="#"><i class="fa-brands fa-youtube"></i> YouTube </a></li>
+                        <li><a href="#"><i class="fa-brands fa-discord"></i> Discord </a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="rodape-inferior">
+                <p>Desenvolvido por: Felipe Ercego, Rafael Silva e Thales Ribeiro</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Info botão -->
+    <div id="info-dica" class="info" role="tooltip" aria-hidden="true">
+        <div class="info-cabecalho">
+            <span class="info-titulo"></span>
+            <button class="info-fechar" type="button" aria-label="Fechar explicação">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="info-conteudo"></div>
+    </div>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/tracker-math.js"></script>
+    <script src="../js/tracker-info.js"></script>
+    <script src="../js/tracker-filtros.js"></script>
+</body>
+
+</html>

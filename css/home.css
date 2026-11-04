@@ -1,7 +1,7 @@
 
-/* =========================
-   CONFIGURAÇÕES GERAIS
-========================= */
+/* 
+CONFIGURAÇÕES GERAIS
+ */
 
 * {
     margin: 0;
@@ -23,7 +23,7 @@
     --cor-fundo2-: #0B0C0F;
     --cor-destaque: #E53935;
     --cor-destaque-hover: #FF4D4D;
-    --transicao: 1.5s;
+    --transicao: 0.3s;
 }
 
 html {
@@ -36,9 +36,9 @@ body {
 }
 
 
-/* =========================
+/*
    HEADER
-========================= */
+ */
 
 header {
     width: 100%;
@@ -51,8 +51,7 @@ header {
 }
 
 
-nav {
-    display: flex;
+.desktop-menu {
     padding: 1rem 5px;
     justify-content: space-around;
     align-items: center;
@@ -61,7 +60,7 @@ nav {
 
 
 
-nav h1 {
+.desktop-menu h1 {
     color: #E53935;
     font-size: 3.2rem;
     font-weight: 700;
@@ -89,10 +88,9 @@ nav h1 {
 .lista-nav a:hover {
     text-decoration: none;
     color: var(--cor-destaque);
-    padding: 0 2rem;
 }
 
-/* Botão de Login: separado da classe .btn do Bootstrap */
+/* Botão de Login */
 
 .btn-login {
     display: inline-block;
@@ -104,7 +102,8 @@ nav h1 {
 }
 
 .btn-login:hover {
-    background-color: #d1d1d1;
+    background-color: var(--cor-destaque-hover);
+    color: var(--cor-5);
 }
 
 
@@ -113,8 +112,10 @@ nav h1 {
 ========================= */
 
 .lista-menu {
-    height: 6vh;
+    min-height: 6vh;
     display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     list-style-type: none;
     gap: 2rem;
     text-align: center;
@@ -134,7 +135,11 @@ nav h1 {
 .lista-menu a:hover {
     color: var(--cor-hover-);
     transition: var(--transicao);
-    padding: 0 2rem;
+}
+
+.lista-menu a.ativo {
+    color: var(--cor-destaque-hover);
+    border-bottom: 2px solid var(--cor-destaque);
 }
 
 
@@ -154,7 +159,7 @@ nav h1 {
     background-color: var(--cor-fundo2-);
 }
 
-/* Background original preservado */
+/* Background original  */
 
 .background::before {
     content: "";
@@ -189,9 +194,8 @@ nav h1 {
     color: var(--cor-destaque);
 }
 
-.back-relative h4{
+.subtitulo {
     color: var(--cor-1);
-    width: 100%;
     max-width: 850px;
     margin: 0 auto;
     padding: 0 1rem;
@@ -220,16 +224,7 @@ nav h1 {
     display: block;
 }
 
-.login-home fieldset {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 1rem;
-    width: 100%;
-    padding: 0;
-    margin: 0;
-    border: none;
-}
+
 
 .login-home input {
     flex: 1;
@@ -281,28 +276,6 @@ nav h1 {
     background-color: rgba(167, 169, 176, 0.12);
 }
 
-/* O menu continua visível em telas maiores */
-.hg-mobile-toggle {
-    display: none;
-}
-
-@media (max-width: 850px) {
-    header nav .hg-mobile-toggle {
-        display: block;
-    }
-
-    header nav .lista-nav {
-        display: none;
-    }
-
-    header nav .lista-nav.hg-menu-open {
-        display: flex;
-        flex-direction: column;
-    }
-}
-
-
-
 
 
 
@@ -314,8 +287,9 @@ SEGUNDA SEÇÃO
     width: 100%;
     min-height: 50vh;
     padding-top: 2rem;
-    background-color: #E53935;
-    color: var(--cor-5);
+    padding-bottom: 2rem;
+    background-color: var(--cor-destaque);
+    color: var(--cor-1);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -324,26 +298,50 @@ SEGUNDA SEÇÃO
 .items {
     display: flex;
     justify-content: space-around;
-    width: auto;
+    width: 100%;
     text-align: center;
     list-style: none;
     padding-left: 0;
     margin-bottom: 0;
 }
 
-.items i {
-    font-size: 6.4rem;
-    margin-bottom: 2rem;
-}
-
 .items li {
-    max-width: 300px;
+    display: flex;
 }
 
-.items h3,
-.items p {
-    margin-bottom: 2rem;
+.card-info {
+    width: 100%;
+    background-color: var(--cor-fundo2-);
+    border: 1px solid var(--cor-4);
+    border-radius: 8px;
+    padding: 3rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.5rem;
+}
+
+.card-info i {
+    font-size: 4.8rem;
+    color: var(--cor-4);
+}
+
+.card-info h3 {
+    margin-bottom: 0;
     font-size: 2.4rem;
+    color: var(--cor-destaque-hover);
+}
+
+.card-info p {
+    margin-bottom: 0;
+    font-size: 1.7rem;
+    line-height: 1.7;
+    color: var(--cor-1);
+}
+
+.card-info sup {
+    font-size: 1rem;
 }
 
 sup {
@@ -384,51 +382,139 @@ TERCEIRA SEÇÃO
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 3rem;
+    gap: 1.5rem;
     min-width: 0;
 }
 
 .terceira-parte .texto-terceira h2 {
     font-size: 4.8rem;
 }
+span {
+    color: var(--cor-destaque);
+}
 
 .terceira-parte .texto-terceira p {
     color: var(--cor-1);
     font-size: 2rem;
-    line-height: 38px;
+    line-height: 1.8;
 }
 
 
-/* =========================
-   RODAPÉ
-========================= */
+/*RODAPÉ */
+
+.rodape-site {
+    padding: 4rem 0 2rem;
+    background-color: var(--cor-fundo2-);
+    color: var(--cor-5);
+    border-top: 1px solid #222;
+}
+
+.rodape-site h4 {
+    color: var(--cor-5);
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.rodape-site h5 {
+    color: var(--cor-5);
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+}
+
+.rodape-site p {
+    color: var(--cor-1);
+    font-size: 1.4rem;
+    line-height: 2.4rem;
+    margin-bottom: 0;
+}
+
+.rodape-site .fontes {
+    color: var(--cor-1);
+    font-size: 1.4rem;
+}
+
+.rodape-site .fontes a {
+    color: var(--cor-destaque);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.rodape-site .fontes a:hover {
+    color: var(--cor-destaque-hover);
+    text-decoration: underline;
+}
+
+.lista-rodape {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.lista-rodape a {
+    color: var(--cor-1);
+    text-decoration: none;
+    font-size: 1.4rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    transition: color 0.3s;
+}
+
+.lista-rodape a:hover {
+    color: var(--cor-destaque-hover);
+}
+
+.rodape-inferior {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--cor-2);
+    text-align: center;
+}
+
+.rodape-inferior p {
+    margin-bottom: 0.4rem;
+}
 
 footer {
     padding: 3rem;
     text-align: center;
-    background-color: #0B0C0F;
-    color: #F5F5F5;
+    background-color: var(--cor-fundo1-);
+    color: var(--cor-5);
     line-height: 2.5rem;
+    border-top: 1px solid #222;
 }
 
 footer h3 {
     font-size: 2.4rem;
+    margin-bottom: 1.5rem;
+}
+
+footer p {
+    color: var(--cor-1);
+    font-size: 1.4rem;
+    margin-bottom: 0;
+}
+
+footer .fontes {
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+    color: var(--cor-1);
 }
 
 footer .fontes a {
-    color: #E53935;
+    color: var(--cor-destaque);
     text-decoration: none;
     transition: 0.3s;
 }
 
 footer .fontes a:hover {
-    color: #FF4D4D;
+    color: var(--cor-destaque-hover);
     text-decoration: underline;
-}
-
-footer p {
-    font-size: 1.4rem;
-    color: #A7A9B0;
 }
 
 
@@ -436,19 +522,27 @@ footer p {
 TABLETS
 ========================= */
 
-@media (max-width: 850px) {
-
-    nav {
-        flex-direction: column;
-        padding: 1.5rem 2rem;
-        gap: 1.5rem;
-    }
+@media (max-width: 1100px) {
 
     .lista-nav {
-        flex-wrap: wrap;
-        justify-content: center;
         gap: 1rem;
     }
+
+    .lista-nav a {
+        font-size: 1.4rem;
+    }
+
+    .desktop-menu h1 {
+        font-size: 2.8rem;
+    }
+
+    .btn-login {
+        padding: 0.5rem 2rem;
+    }
+}
+
+@media (max-width: 850px) {
+
 
     .lista-menu {
         height: auto;
@@ -457,59 +551,41 @@ TABLETS
         justify-content: center;
     }
 
-    .titulo {
-        font-size: 5rem;
-    }
 
     .informacoes {
         min-height: 50vh;
         height: auto;
+        padding-top: 2rem;
+        padding-bottom: 2rem;
     }
 
     .items {
         flex-direction: column;
-        align-items: center;
+        align-items: stretch;
+    }
+
+    .items li {
+        width: 100%;
+    }
+
+    .card-info {
+        padding: 2.5rem 2rem;
     }
 
     .terceira-parte {
         min-height: 100vh;
     }
 
-    .login-home {
-        flex-direction: column;
-    }
-
-    .login-home input {
-        width: 100%;
-    }
 }
 
 
 /* =========================
-  
-   CELULARES
+CELULARES
 ========================= */
 
 @media (max-width: 700px) {
 
     /* HEADER */
-
-    nav {
-        padding: 1rem;
-        gap: 1.5rem;
-    }
-
-    nav h1 {
-        font-size: 2.8rem;
-    }
-
-    .lista-nav {
-        gap: 1rem;
-    }
-
-    .lista-nav a {
-        font-size: 1.5rem;
-    }
 
     .btn-login {
         padding: 0.5rem 2rem;
@@ -524,7 +600,7 @@ TABLETS
     }
 
 
-    /* ESTILOS DE OUTRAS PÁGINAS PRESERVADOS */
+    
 
     .introducao {
         min-height: auto;
@@ -551,6 +627,8 @@ TABLETS
         width: 100%;
         padding-left: 0;
         padding-right: 0;
+        padding-top: 2rem;
+        padding-bottom: 2rem;
     }
 
     .informacoes .container {
@@ -559,12 +637,28 @@ TABLETS
     }
 
     .informacoes .items {
-        width: auto;
+        width: 100%;
         margin-bottom: 0;
     }
 
     .informacoes .items li {
         text-align: center;
+    }
+
+    .card-info {
+        padding: 2.2rem 1.8rem;
+    }
+
+    .card-info i {
+        font-size: 4.2rem;
+    }
+
+    .card-info h3 {
+        font-size: 2.2rem;
+    }
+
+    .card-info p {
+        font-size: 1.6rem;
     }
 
     /* TERCEIRA SEÇÃO */
@@ -627,21 +721,12 @@ TABLETS
         margin: 1.5rem;
         align-items: center;
     }
-}
-
-
-@media (max-width: 700px) {
-
-    /* O formulário continua empilhado no celular */
+        /* FORMULÁRIO DA HOME */
 
     .login-home {
         width: 100%;
         height: auto;
         padding: 3rem 2.5rem;
-    }
-
-    .login-home fieldset {
-        width: 100%;
     }
 
     .login-home input {
@@ -652,32 +737,14 @@ TABLETS
     .login-home button {
         max-width: 100%;
     }
-
-    /* A imagem mantém proporção em telas menores */
-
-    .imagem {
-        min-height: auto;
-        padding: 2rem 0;
-    }
-
-    .imagem img {
-        height: auto;
-    }
-
-    /* Evita que os parágrafos ultrapassem a tela */
-
-    .texto-terceira p {
-        max-width: 100%;
-        overflow-wrap: break-word;
-    }
 }
+
+
 
 
 /* Menu responsivo */
 
-header {
-    background-color: var(--cor-fundo2-);
-}
+
 
 .navbar-brand {
     color: var(--cor-destaque);
@@ -717,3 +784,16 @@ header {
         padding-top: 1rem;
     }
 }
+
+
+/* Menu mobile */
+.menu-mobile {
+    display: none;
+}
+
+@media (max-width: 991.98px) {
+    .menu-mobile {
+        display: flex;
+    }
+}
+
