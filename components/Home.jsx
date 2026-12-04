@@ -1,5 +1,6 @@
 import SteamSearch from "./SteamSearch";
 import { Container, Hero, Card, Icon } from "./ui";
+import { assetPath } from "@/lib/basePath";
 
 const mercado = [["Players", "Estima-se que 3.6 bilhões de pessoas joguem qualquer tipo de jogo virtual anualmente [1]"], ["Plataformas", "Somente na plataforma mobile contamos com mais de 3 bilhões de jogadores ativos, contendo um market share de 55% e uma receita anual estimada de $103 bilhões de doláres [1]"], 
                 ["Faixa Etária", "Em 2025 a faixa etária predominante em jogos, surpreendentemente, foi a de 50+, alcançando a incrível marca de 30% do público gamer [1]"]];
@@ -25,7 +26,7 @@ export default function Home() {
     </section>
     <section className="py-12 lg:py-20">
       <Container className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
-        <img src="/assets/images/pexels-eren-li-7241439.jpg" alt="Jogador no computador" className="w-full rounded-xl object-cover" />
+        <img src={assetPath("/assets/images/pexels-eren-li-7241439.jpg")} alt="Jogador no computador" className="w-full rounded-xl object-cover" />
         <div className="space-y-4 text-zinc-300">
           <h2 className="text-3xl font-bold text-white">Mais do que apenas um <span className="text-happy-accent">tracker</span>?</h2>
           {proposta.map(texto => <p key={texto}>{texto}</p>)}

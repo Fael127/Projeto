@@ -2,6 +2,6 @@
 :HL["https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&display=swap","style"]
 :HL["/Projeto/icons/all.min.css","style"]
 :HL["/Projeto/assets/images/pexels-rdne-7915216.jpg","image"]
-:HL["/assets/images/pexels-eren-li-7241439.jpg","image"]
+:HL["/Projeto/assets/images/pexels-eren-li-7241439.jpg","image"]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"PkedBPkCV9TcGHuuq4HCS","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"XUyHtnDik9YPEvwP9S396","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

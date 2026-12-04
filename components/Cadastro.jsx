@@ -3,6 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { calcularForcaSenha } from "@/lib/senha.mjs";
 import { Container, Card, Icon, field, button } from "./ui";
+import { assetPath } from "@/lib/basePath";
 const campos = [
   ["nome","Nome","text","given-name","fa-user","Ex.: Fulano"],
   ["sobrenome","Sobrenome","text","family-name","fa-user","Ex.: da Silva"],
@@ -31,7 +32,7 @@ export default function Cadastro() {
     if (!Object.keys(err).length) {setOk(true);setDados({});setMostrar(false);}
   }
   return <main className="bg-happy-graphite">
-    <img src="/assets/images/pexels-rdne-7915216.jpg" alt="Pessoa utilizando computador" className="h-48 w-full object-cover sm:h-64"/>
+    <img src={assetPath("/assets/images/pexels-rdne-7915216.jpg")} alt="Pessoa utilizando computador" className="h-48 w-full object-cover sm:h-64"/>
     <Container className="py-10 lg:py-14"><Card className="mx-auto max-w-2xl border-t-4 border-t-happy-red sm:p-10">
       <h1 className="text-center text-3xl font-bold text-happy-accent">Crie sua Conta</h1><p className="mb-8 mt-2 text-center text-happy-muted">Faça parte da comunidade Happy Games</p>
       {ok ? <div role="status" className="space-y-4 text-center"><Icon name="fa-solid fa-circle-check" className="text-4xl text-green-400"/><p>Cadastro validado com sucesso! Nenhum dado foi armazenado.</p><Link href="/feedback" className={button}>Continuar</Link></div> : <form noValidate onSubmit={submit} className="grid gap-5 sm:grid-cols-2">
