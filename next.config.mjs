@@ -1,4 +1,3 @@
-
 const nextConfig = {
   devIndicators: false,
   output: 'export',
