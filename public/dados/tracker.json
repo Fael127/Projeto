@@ -1,0 +1,217 @@
+{
+  "jogos": [
+    {
+      "nome": "Counter-Strike 2",
+      "genero": "FPS tático",
+      "descricao": "Disputas 5v5 com foco em estratégia, economia e precisão.",
+      "stats": [
+        [
+          "Jogadores",
+          "1,8 mi"
+        ],
+        [
+          "Partidas",
+          "24,6 mi"
+        ],
+        [
+          "Temporada",
+          "Atlas"
+        ]
+      ]
+    },
+    {
+      "nome": "Valorant",
+      "genero": "FPS tático",
+      "descricao": "Times de cinco jogadores, agentes com habilidades e partidas competitivas.",
+      "stats": [
+        [
+          "Jogadores",
+          "1,4 mi"
+        ],
+        [
+          "Partidas",
+          "19,2 mi"
+        ],
+        [
+          "Temporada",
+          "Ep. 9"
+        ]
+      ]
+    },
+    {
+      "nome": "Fortnite",
+      "genero": "Battle Royale",
+      "descricao": "Partidas com até 100 jogadores, construção e diferentes modos de jogo.",
+      "stats": [
+        [
+          "Jogadores",
+          "2,1 mi"
+        ],
+        [
+          "Partidas",
+          "31,8 mi"
+        ],
+        [
+          "Temporada",
+          "Cap. 6"
+        ]
+      ]
+    },
+    {
+      "nome": "Rocket League",
+      "genero": "Esporte",
+      "descricao": "Futebol com carros, partidas rápidas e muita disputa por ranking.",
+      "stats": [
+        [
+          "Jogadores",
+          "780 mil"
+        ],
+        [
+          "Partidas",
+          "9,4 mi"
+        ],
+        [
+          "Temporada",
+          "18"
+        ]
+      ]
+    },
+    {
+      "nome": "League of Legends",
+      "genero": "MOBA",
+      "descricao": "Estratégia em equipe, escolha de campeões e partidas 5v5.",
+      "stats": [
+        [
+          "Jogadores",
+          "1,9 mi"
+        ],
+        [
+          "Partidas",
+          "27,1 mi"
+        ],
+        [
+          "Versão",
+          "25.10"
+        ]
+      ]
+    },
+    {
+      "nome": "Rainbow Six Siege",
+      "genero": "FPS tático",
+      "descricao": "Defesa e ataque de objetivos com operadores e mapas fechados.",
+      "stats": [
+        [
+          "Jogadores",
+          "620 mil"
+        ],
+        [
+          "Partidas",
+          "7,8 mi"
+        ],
+        [
+          "Temporada",
+          "Y10S2"
+        ]
+      ]
+    }
+  ],
+  "jogadores": [
+    {
+      "nome": "k1Ng",
+      "equipe": "Happy Esports- Brasil",
+      "jogo": "Counter-Strike 2",
+      "rank": "Global Elite",
+      "avatar": "KN",
+      "horas": "2.480",
+      "kd": "1,42",
+      "winrate": "61%"
+    },
+    {
+      "nome": "Faelx127",
+      "equipe": "Valorant-Team Happy",
+      "jogo": "Valorant",
+      "rank": "Radiant",
+      "avatar": "FL",
+      "horas": "1.920",
+      "kd": "1,28",
+      "winrate": "57%"
+    },
+    {
+      "nome": "Th4l3sx",
+      "equipe": "Fortnite- F/A",
+      "jogo": "Fortnite",
+      "rank": null,
+      "avatar": "TL",
+      "horas": "3.240",
+      "kd": "2,10",
+      "winrate": "64%"
+    },
+    {
+      "nome": "Gab",
+      "equipe": "Rocket League- Furia",
+      "jogo": "Rocket League",
+      "rank": null,
+      "avatar": "GB",
+      "horas": "1.460",
+      "kd": "1,12",
+      "winrate": "53%"
+    }
+  ],
+  "partidas": [
+    {
+      "jogo": "Counter-Strike 2",
+      "celulas": [
+        "CS2",
+        "Mirage",
+        "Vitória",
+        "1,68",
+        "13 - 9",
+        "18/05"
+      ]
+    },
+    {
+      "jogo": "Counter-Strike 2",
+      "celulas": [
+        "CS2",
+        "Ancient",
+        "Derrota",
+        "0,92",
+        "8 - 13",
+        "17/05"
+      ]
+    },
+    {
+      "jogo": "Valorant",
+      "celulas": [
+        "Valorant",
+        "Ascent",
+        "Vitória",
+        "1,35",
+        "13 - 7",
+        "16/05"
+      ]
+    },
+    {
+      "jogo": "Rocket League",
+      "celulas": [
+        "Rocket League",
+        "Mannfield",
+        "Vitória",
+        "2,10",
+        "4 - 2",
+        "15/05"
+      ]
+    },
+    {
+      "jogo": "Counter-Strike 2",
+      "celulas": [
+        "CS2",
+        "Inferno",
+        "Vitória",
+        "1,54",
+        "13 - 11",
+        "14/05"
+      ]
+    }
+  ]
+}

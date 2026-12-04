@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@theme{
+  --font-sans: "Titillium Web", Arial, sans-serif;
+  --color-happy-dark: #0B0C0F;
+  --color-happy-graphite: #18191C;
+  --color-happy-card: #202228;
+  --color-happy-border: #2D3038;
+  --color-happy-muted: #A7A9B0;
+  --color-happy-red: #E53935;
+  --color-happy-accent: #FF4D4D;
+}
+
+@layer base {
+  html { color-scheme: dark; scroll-behavior: smooth; }
+  button:not(:disabled) { cursor: pointer; }
+}
