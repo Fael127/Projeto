@@ -1,7 +1,12 @@
+const basePath = '/Projeto';
+
 const nextConfig = {
   devIndicators: false,
   output: 'export',
-  basePath: '/Projeto',
+  basePath,
+  env: {
+    NEXT_PUBLIC_BASE_PATH: basePath,
+  },
   images: {
     unoptimized: true,
   },

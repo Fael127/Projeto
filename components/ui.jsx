@@ -1,3 +1,5 @@
+import { assetPath } from "@/lib/basePath";
+
 export const field = "w-full min-w-0 rounded-lg border border-zinc-600 bg-happy-dark py-3 text-white focus:border-happy-accent focus:outline-none focus:ring-2 focus:ring-happy-red/40";
 export const button = "inline-flex items-center justify-center gap-2 rounded-lg bg-red-700 px-5 py-3 font-bold text-white hover:bg-red-600 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-happy-accent";
 export const secondary = "inline-flex items-center justify-center rounded-lg border border-zinc-600 px-5 py-3 font-semibold hover:bg-happy-card transition-colors";
@@ -23,7 +25,7 @@ export function Heading({ eyebrow, children }) {
 
 export function Hero({ image, eyebrow, children, tall = false }) {
   return <section className={`relative isolate flex items-center overflow-hidden bg-happy-dark ${tall ? "min-h-[65vh] py-20" : "min-h-64 py-16 sm:py-24"}`}>
-    <img src={`/assets/images/${image}`} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+    <img src={assetPath(`/assets/images/${image}`)} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover" />
     <div className="absolute inset-0 -z-10 bg-black/75" />
     <Container className="text-center">
       {eyebrow && <p className="mb-4 font-bold tracking-widest text-happy-accent">{eyebrow}</p>}

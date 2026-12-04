@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Container, Hero, Heading, Card, Stats, DataTable, Icon, field, button, secondary } from "./ui";
 import { jogosMenu, iconeJogo } from "@/lib/jogos";
+import { assetPath } from "@/lib/basePath";
 import Destaque from "./Destaque";
 import Configuracoes from "./Configuracoes";
 const inicial = { busca: "", jogo: "Todos", rank: "Todos" };
@@ -35,7 +36,7 @@ export default function Tracker() {
     async function carregar() {
       try {
         setErro("");
-        const resposta = await fetch("/dados/tracker.json", {signal:controller.signal});
+        const resposta = await fetch(assetPath("/dados/tracker.json"), {signal:controller.signal});
         if (!resposta.ok) throw new Error("Falha na requisição");
         setDados(await resposta.json());
       } catch(e) { if(e.name !== "AbortError") setErro("Não foi possível carregar os dados."); }
